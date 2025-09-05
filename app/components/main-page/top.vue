@@ -1,0 +1,118 @@
+<script setup lang="ts">
+  import {Foods,Drinks} from "./types";
+  import type {Food,Drink} from "./types"
+  const foods:Food[] = [
+    {type:Foods.cookies,imgName:'cookies.png',text:"Печеньки",width:"38%"},
+    {type:Foods.croissant,imgName:'croissant.png',text:"Круассан",width:"38%"},
+    {type:Foods.donat,imgName:'donat.png',text:"Пончик",width:"38%"},
+    {type:Foods.eclair,imgName:'eclair.png',text:"Эклер",width:"38%"},
+    {type:Foods.cake,imgName:'cake.png',text:"Торт",width:"38%"},
+  ]
+  const drinks:Drink[] = [
+    {type:Drinks.coffee,imgName:'coffee.png',text:'Кофе',width:'18%'},
+    {type:Drinks.tea,imgName:'tea.png',text:'Чай',width:'18%'},
+    {type:Drinks.juice,imgName:'juice.png',text:'Сок',width:'15%'}
+  ]
+  const activeFood = ref<Foods>(Foods.cake)
+  const activeDrink = ref<Drinks>(Drinks.coffee)
+</script>
+
+<template>
+  <div class="main container">
+    <div class="main__info info">
+      <h1 class="info__title">Пусть ваш день станет слаще</h1>
+      <div class="info__about">
+        <p>Добро пожаловать в нашу уютную кондитерскую в Краснодаре!</p>
+        <p>Здесь вы найдете свежую выпечку
+          пончики, тортики, печеньки,
+          эклеры, пирожные и многое другое
+        </p>
+        <p style="margin-top: 20px">Ул. Московская 3227</p>
+      </div>
+    </div>
+    <NuxtImg class="main__img" src="/smallBakery.png"/>
+    <NuxtImg v-for="food in foods" class="main__food-img" :class="{'active':activeFood==food.type}" :style="{width:food.width}" :src="'/'+food.imgName"/>
+    <NuxtImg v-for="drink in drinks" class="main__drink-img" :class="{'active':activeDrink==drink.type}" :style="{width:drink.width}" :src="'/'+drink.imgName"/>
+
+    <div class="main__food-button">
+      <common-button v-for="food in foods" @click="()=>activeFood=food.type" >{{food.text}}</common-button>
+    </div>
+    <div class="main__drink-button">
+      <common-button v-for="drink in drinks" @click="()=>activeDrink=drink.type">{{drink.text}}</common-button>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+  .main{
+    position: relative;
+    border-bottom: 10px solid var(--primary-color);
+    overflow: hidden;
+  }
+  .main__img{
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .main__food-button{
+    position: absolute;
+    display: flex;
+    gap: 10px;
+    bottom: 5%;
+    left: 4%;
+  }
+  .main__drink-button{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: absolute;
+    right: 2%;
+    bottom: 25%;
+  }
+  .main__food-img{
+    position: absolute;
+    bottom: 15%;
+    left: -100%;
+    width: 38%;
+    transition: all 0.5s ease;
+  }
+  .main__food-img.active{
+    left: 10%;
+  }
+  .main__drink-img{
+    position: absolute;
+    bottom: 21%;
+    right: -100%;
+    width: 15%;
+    transition: all 0.5s ease;
+  }
+  .main__drink-img.active{
+    right: 20%;
+  }
+  .main__info{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 65%;
+  }
+  .info{
+    background-color: rgba(13, 13, 13, 0.53);
+    color: white;
+    border-radius: 0 0 64px 0;
+    padding-top: 80px;
+    padding-left: 10%;
+
+  }
+  .info__title{
+    font-size: 64px;
+    font-family: 'Amatic-SC_Bold';
+  }
+  .info__about{
+    margin-bottom: 20px;
+  }
+  .info__about>p{
+    font-size: 24px;
+    font-weight: 300;
+    margin-bottom: 0px;
+  }
+</style>

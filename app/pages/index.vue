@@ -3,7 +3,7 @@
 </script>
 
 <template>
-
+  <main-page-top/>
 </template>
 
 <style scoped>

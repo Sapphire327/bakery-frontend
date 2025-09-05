@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import BurgerButton from "./burgerButton.vue";
+import BurgerButton from "../common/burgerButton.vue";
 
 const isOpen = ref(false)
 
@@ -7,13 +7,13 @@ const isOpen = ref(false)
 
 <template>
   <header class="header" :class="{'active': isOpen }">
-      <div class="header__body">
+      <div class="header__body" :class="{'active': isOpen }">
         <common-link to="/" class="header__logo">
           <img src="/assets/icons/cupcake_mini.svg" alt=""/>
           <p>Выпечка счастья</p>
         </common-link>
-        <burger-button class="header__burger" v-model="isOpen"></burger-button>
-        <nav class="header__menu">
+        <common-burger-button class="header__burger" v-model="isOpen"></common-burger-button>
+        <nav  class="header__menu" :class="{'active': isOpen }">
           <ul class="header__list">
             <li>
               <common-link to="/" class="header__link">Каталог</common-link>
@@ -32,14 +32,18 @@ const isOpen = ref(false)
 
 <style scoped>
 .header{
-  position: static;
-  background-color: var(--primary-color);
-  max-width: 840px;
+  position: absolute;
+  z-index: 50;
   margin:auto;
   height: 65px;
+  left: 50%;
+  transform: translate(-50%, 0);
+  background-color: var(--primary-color);
+  max-width: 840px;
+  width: 98%;
   border-image: url("/assets/borders/header-border3.svg") 14 /22px /6px;
   overflow: hidden;
-  transition: all ease 0.4s;
+  transition: height ease 0.4s;
 }
 .header__body{
   display: flex;
@@ -62,7 +66,10 @@ const isOpen = ref(false)
 
 
 .header__link,.header__logo>p{
-  font-size: 40px;
+  /*font-size: 40px;*/
+  line-height: 1.2;
+  font-size: 4rem;
+  //font-size: 40px;
   font-weight: 400;
   color:white;
   font-family: 'Amatic-SC_Regular', sans-serif;
@@ -84,16 +91,27 @@ const isOpen = ref(false)
   .header{
     border-image-width: 30px;
   }
+  .header__menu{
+    display: none;
+  }
+  .header__menu.active{
+    display: flex;
+  }
   .header__burger {
     display:block;
   }
   .header.active{
-    height: 250px;
+    height: 300px;
   }
   .header__body{
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+    justify-content: flex-start;
+    margin-top: 10px;
+  }
+  .header__body.active{
+    justify-content: flex-start;
+    padding-bottom: 15px;
   }
   .header__list{
     flex-direction: column;
