@@ -18,22 +18,24 @@
 </script>
 
 <template>
-  <div class="main container">
-    <div class="main__info info">
-      <h1 class="info__title">Пусть ваш день станет слаще</h1>
-      <div class="info__about">
-        <p>Добро пожаловать в нашу уютную кондитерскую в Краснодаре!</p>
-        <p>Здесь вы найдете свежую выпечку
-          пончики, тортики, печеньки,
-          эклеры, пирожные и многое другое
-        </p>
-        <p style="margin-top: 20px">Ул. Московская 3227</p>
-      </div>
-    </div>
-    <NuxtImg class="main__img" src="/smallBakery.png"/>
-    <NuxtImg v-for="food in foods" class="main__food-img" :class="{'active':activeFood==food.type}" :style="{width:food.width}" :src="'/'+food.imgName"/>
-    <NuxtImg v-for="drink in drinks" class="main__drink-img" :class="{'active':activeDrink==drink.type}" :style="{width:drink.width}" :src="'/'+drink.imgName"/>
+  <div class="wrap container">
 
+    <div class="main container">
+          <div class="main__info info">
+            <h1 class="info__title">Пусть ваш день станет слаще</h1>
+            <div class="info__about">
+              <p>Добро пожаловать в нашу уютную кондитерскую в Краснодаре!</p>
+              <p>Здесь вы найдете свежую выпечку
+                пончики, тортики, печеньки,
+                эклеры, пирожные и многое другое
+              </p>
+              <p style="margin-top: 20px">Ул. Московская 3227</p>
+            </div>
+          </div>
+      <NuxtImg class="main__img" src="/smallBakery.png"/>
+      <NuxtImg v-for="food in foods" class="main__food-img" :class="{'active':activeFood==food.type}"       :src="'/'+food.imgName"/>
+      <NuxtImg v-for="drink in drinks" class="main__drink-img" :class="{'active':activeDrink==drink.type}"  :src="'/'+drink.imgName"/>
+    </div>
     <div class="main__food-button">
       <common-button v-for="food in foods" @click="()=>activeFood=food.type" >{{food.text}}</common-button>
     </div>
@@ -41,6 +43,7 @@
       <common-button v-for="drink in drinks" @click="()=>activeDrink=drink.type">{{drink.text}}</common-button>
     </div>
   </div>
+
 </template>
 
 <style scoped>
@@ -48,6 +51,9 @@
     position: relative;
     border-bottom: 10px solid var(--primary-color);
     overflow: hidden;
+  }
+  .wrap{
+    position: relative;
   }
   .main__img{
     width: 100%;
@@ -60,6 +66,7 @@
     gap: 10px;
     bottom: 5%;
     left: 4%;
+    z-index: 1;
   }
   .main__drink-button{
     display: flex;
@@ -68,6 +75,8 @@
     position: absolute;
     right: 2%;
     bottom: 25%;
+    z-index: 1;
+
   }
   .main__food-img{
     position: absolute;
@@ -96,7 +105,7 @@
     width: 65%;
   }
   .info{
-    background-color: rgba(13, 13, 13, 0.53);
+    background-color: rgba(13, 13, 13, 0.63);
     color: white;
     border-radius: 0 0 64px 0;
     padding-top: 80px;
@@ -114,5 +123,61 @@
     font-size: 24px;
     font-weight: 300;
     margin-bottom: 0px;
+  }
+  @media (max-width: 1400px) {
+    .info{
+      width: 80%;
+    }
+    .info__title{
+      font-size: clamp(40px,5vw,64px);
+    }
+    .info__about > p{
+      font-size: clamp(14px,2vw,24px);
+    }
+  }
+  @media (max-width: 900px) {
+    .main__img{
+      height: 600px;
+      object-fit: cover;
+    }
+    .main__food-img{
+      width: 320px;
+    }
+    .main__drink-img{
+      width:150px;
+    }
+    .main__food-button{
+      bottom: -50px;
+    }
+
+  }
+  @media (max-width: 790px) {
+    .main__img{
+      height: 600px;
+      object-fit: cover;
+    }
+    .main__food-img{
+      bottom: 5%;
+    }
+    .main__drink-img{
+      bottom: 30%;
+    }
+    .main__food-img.active{
+      left: 1%;
+    }
+    .main__drink-img.active{
+      right: 2%;
+    }
+    .main__food-button,.main__drink-button{
+      display: flex;
+      flex-direction: row;
+      position: static;
+      overflow-x:scroll;
+      margin-top: 20px;
+    }
+    .main__food-button>*,.main__drink-button>*{
+      width: 25%;
+      min-width: 150px;
+    }
   }
 </style>
