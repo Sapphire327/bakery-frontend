@@ -35,4 +35,10 @@ const emit = defineEmits(['click']);
 .button:active{
   /*padding: 10px 24px;*/
 }
+@media (max-width: 768px) {
+  .button{
+    font-size: 16px;
+    padding: 10px 20px;
+  }
+}
 </style>

@@ -4,7 +4,7 @@
 
 <template>
   <app-Header></app-Header>
-  <slot/>
+    <slot/>
 </template>
 
 <style scoped>

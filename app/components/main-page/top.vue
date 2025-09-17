@@ -32,9 +32,9 @@
               <p style="margin-top: 20px">Ул. Московская 3227</p>
             </div>
           </div>
-      <NuxtImg class="main__img" src="/smallBakery.png"/>
-      <NuxtImg v-for="food in foods" class="main__food-img" :class="{'active':activeFood==food.type}"       :src="'/'+food.imgName"/>
-      <NuxtImg v-for="drink in drinks" class="main__drink-img" :class="{'active':activeDrink==drink.type}"  :src="'/'+drink.imgName"/>
+      <NuxtImg class="main__img" src="images/backgrounds/smallBakery.png"/>
+      <NuxtImg v-for="food in foods" class="main__food-img" :class="{'active':activeFood==food.type}"       :src="'images/food/'+food.imgName"/>
+      <NuxtImg v-for="drink in drinks" class="main__drink-img" :class="{'active':activeDrink==drink.type}"  :src="'images/food/'+drink.imgName"/>
     </div>
     <div class="main__food-button">
       <common-button v-for="food in foods" @click="()=>activeFood=food.type" >{{food.text}}</common-button>
@@ -59,6 +59,7 @@
     width: 100%;
     height: 100%;
     display: block;
+    min-height: 960px;
   }
   .main__food-button{
     position: absolute;
@@ -128,6 +129,10 @@
     .info{
       width: 80%;
     }
+    .main__img{
+      min-height: auto;
+      aspect-ratio: 1440/960;
+    }
     .info__title{
       font-size: clamp(40px,5vw,64px);
     }
@@ -146,12 +151,11 @@
     .main__drink-img{
       width:150px;
     }
+  }
+  @media (max-width: 790px) {
     .main__food-button{
       bottom: -50px;
     }
-
-  }
-  @media (max-width: 790px) {
     .main__img{
       height: 600px;
       object-fit: cover;

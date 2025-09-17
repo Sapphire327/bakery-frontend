@@ -9,7 +9,7 @@ const isOpen = ref(false)
   <header class="header" :class="{'active': isOpen }">
       <div class="header__body" :class="{'active': isOpen }">
         <common-link to="/" class="header__logo">
-          <img src="/assets/icons/cupcake_mini.svg" alt=""/>
+          <NuxtImg src="images/icons/cupcake_mini.svg" alt=""/>
           <p>Выпечка счастья</p>
         </common-link>
         <common-burger-button class="header__burger" v-model="isOpen"></common-burger-button>
@@ -69,7 +69,6 @@ const isOpen = ref(false)
   /*font-size: 40px;*/
   line-height: 1.2;
   font-size: 4rem;
-  //font-size: 40px;
   font-weight: 400;
   color:white;
   font-family: 'Amatic-SC_Regular', sans-serif;
