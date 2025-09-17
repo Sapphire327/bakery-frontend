@@ -3,7 +3,7 @@ import { motion } from "motion-v"
 </script>
 
 <template>
-  <div class="perks">
+  <section class="perks">
     <ul class="perks-list">
       <motion.li :initial="{ opacity: 0 }" :whileInView="{opacity:1,transition: {duration: 2}}"  class="perks-list__item perk">
         <h3 class="perk__title">Только свежие и натуральные ингредиенты</h3>
@@ -22,7 +22,7 @@ import { motion } from "motion-v"
         <NuxtImg class="perk__icon" src="/images/icons/delivery.svg"></NuxtImg>
       </motion.li>
     </ul>
-  </div>
+  </section>
 </template>
 
 <style scoped>
